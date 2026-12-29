@@ -1,0 +1,26 @@
+Script started on 2026-12-29 19:40:34+00:00 [TERM="xterm-256color" TTY="/dev/pts/5" COLUMNS="120" LINES="25"]
+[?2004h]0;rouhou@DESKTOP-P0KG9NJ: ~/devoir-k8s-411-26-2847-ISI[01;32mrouhou@DESKTOP-P0KG9NJ[00m:[01;34m~/devoir-k8s-411-26-2847-ISI[00m$ [7msource scripts/params.sh 411262847[27msource scripts/params.sh 411262847
+[?2004l==== Paramètres personnels — matricule 411262847 ====
+Namespace .............. ex-411262847
+Réplicas de l'API ...... 3
+Limite mémoire API ..... 160Mi
+NodePort front ......... 30447
+NodePort Adminer ....... 31447
+Base PostgreSQL ........ isi_411262847
+Couleur du front ....... darkorange
+Nœud ................... local-control-plane
+Accès aux NodePorts .... http://127.0.0.1:<port>
+[?2004h[19:40:42 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7m./scripts/setup-cluster.sh[27m./scripts/setup-cluster.sh
+[?2004l== Contexte et nœuds
+docker-desktop
+NAME                  STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+local-control-plane   Ready    control-plane   5h41m   v1.36.4   192.168.16.3   <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  5h39m
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           156m
+Cluster prêt. metrics-server peut mettre 1 à 2 minutes avant de fournir des mesures.
+[?2004h[19:40:51 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ nano [7mk8s/00-namespace.yaml[27mk8s/00-namespace.yaml
+[?2004l[?2004h[?1049h[22;0;0t[1;25r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[23;55H(B[0;7m[ New File ](B[m[H(B[0;7m  GNU nano 7.2                                      k8s/00-namespace.yaml                                               [1;119H(B[m[24d(B[0;7m^G(B[m Help[24;16H(B[0;7m^O(B[m Write Out   (B[0;7m^W(B[m Where Is    (B[0;7m^K(B[m Cut[24;61H(B[0;7m^T(B[m Execute     (B[0;7m^C(B[m Location    (B[0;7mM-U(B[m Undo[106G(B[0;7mM-A(B[m Set Mark[25d(B[0;7m^X(B[m Exit[25;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify     (B[0;7m^/(B[m Go To Line  (B[0;7mM-E(B[m Redo[106G(B[0;7mM-6(B[m Copy[2d[?12l[?25h[?25l[1;75H(B[0;7m*[23d(B[m[K[1;119H[2d[92mapiVersion[39m: (B[mv1[3d[92mkind[39m: (B[mNamespace[4d[92mmetadata[39m:[5;3H[92mname[39m: (B[mex-411262847[6;3H[92mlabels[39m:[7;5H[92misi.sn/matricule[39m: [95m"411262847"[8;5H[92misi.sn/devoir[39m: (B[mkubernetes[?12l[?25h[?25l[23d(B[0;7mSave modified buffer?                                                                                                   [24;1H Y(B[m Yes[K[25d(B[0;7m N(B[m No  [25;16H (B[0;7m^C(B[m Cancel[K[23;23H[?12l[?25h[?25l[24d(B[0;7m^G(B[m Help[24;31H(B[0;7mM-D(B[m DOS Format[24;61H(B[0;7mM-A(B[m Append[24;91H(B[0;7mM-B(B[m Backup File[25d(B[0;7m^C(B[m Cancel[17G[14X[25;31H(B[0;7mM-M(B[m Mac Format[25;61H(B[0;7mM-P(B[m Prepend[25;91H(B[0;7m^T(B[m Browse[23d(B[0;7mFile Name to Write: k8s/00-namespace.yaml(B[m[?12l[?25h[?25l[23;53H[1K (B[0;7m[ Writing... ](B[m[K[1;75H(B[0;7m [119G(B[m[23;52H(B[0;7m[ Wrote 7 lines ](B[m[J[25d[?12l[?25h[25;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[19:41:14 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl apply -f k8s/00-namespace.yaml[27mkubectl apply -f k8s/00-namespace.yaml
+[?2004lnamespace/ex-411262847 created
+[?2004h[19:41:22 411262847@DESKTOP-P0K

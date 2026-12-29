@@ -1,0 +1,9 @@
+matricule  : 411262847
+empreinte  : n° 1
+date (UTC) : 2026-12-29 19:41:31
+machine    : DESKTOP-P0KG9NJ — Linux 6.18.58.1-microsoft-standard-WSL2
+contexte   : docker-desktop
+namespace  : ex-411262847 (uid cf7c7a2a-b06b-4aad-b18a-c527b2d69023)
+nœuds      : local-control-plane=192.168.16.3 uid=a498f88e-22dd-4a5d-bbeb-18db9bcb9c06 créé=2026-12-29T13:59:33Z 
+kubelet    : v1.36.4
+EMPREINTE  : 46f5e0d23795
