@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: etudiant
+  namespace: ex-411262847
+data:
+  MATRICULE: "411262847"
+  NOM_COMPLET: "Rouhou"
+  COULEUR: "darkorange"
