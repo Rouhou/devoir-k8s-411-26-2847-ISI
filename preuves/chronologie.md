@@ -3,7 +3,7 @@
 *Généré automatiquement le 2026-12-29T21:05:17Z*
 
 ## 1. Campagne de charge (`preuves/charge.log`)
-- **Début** : `2026-12-23 18:33:46`
+- **Début** : `2026-12-23 19:32:24`
 - **Fin** : `2026-12-29 20:29:27 `
 
 ## 2. Historique des commits Git
