@@ -3,12 +3,8 @@
 *Généré automatiquement le 2026-12-29T21:05:17Z*
 
 ## 1. Campagne de charge (`preuves/charge.log`)
-- **Début** : `N/A`
-- **Fin** : `N/A`
-- **Requêtes totales** : `0`
-- **Requêtes HTTP 200** : `0`
-- **Répartition par Pod** : `N/A`
-- **Source** : `kubectl port-forward svc/front 8080:80` (contournement NodePort 30447)
+- **Début** : `2026-12-23 18:33:46`
+- **Fin** : `2026-12-29 20:29:27 `
 
 ## 2. Historique des commits Git
 | Date / Heure | Commit | Message |
