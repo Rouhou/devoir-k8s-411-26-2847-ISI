@@ -217,4 +217,148 @@ deployment "api" successfully rolled out
 [?2004h[19:56:07 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ 
 [?2004l[?2004h[19:56:13 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ 
 [?2004l[?2004h[19:56:13 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ 
-[?2004l[?2004h[19:56:13 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" set image deploy/api api=registry.k8s.[27m[7mi[27m[7mo/e2e-test-images/agnhost:2.40-isi[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n "$NS" set image deploy/ap
+[?2004l[?2004h[19:56:13 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" set image deploy/api api=registry.k8s.[27m[7mi[27m[7mo/e2e-test-images/agnhost:2.40-isi[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n "$NS" set image deploy/api api=registry.k8s.io/e2e-test-images/agnhost:2.40-isi
+[?2004ldeployment.apps/api image updated
+[?2004h[19:56:15 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout status deploy/api --timeout=60[27m[7ms[27m[7m || true[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n "$NS" rollout status deploy/api --timeout=60s || true
+[?2004lWaiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+[?2004h[19:57:22 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" get pods -l app=api -o wide[27mkubectl -n "$NS" get pods -l app=api -o wide
+[?2004lNAME                   READY   STATUS         RESTARTS   AGE    IP            NODE                  NOMINATED NODE   READINESS GATES
+api-56f46bb9d9-6rl7h   1/1     Running        0          116s   10.244.0.41   local-control-plane   <none>           <none>
+api-56f46bb9d9-k4qzj   1/1     Running        0          94s    10.244.0.43   local-control-plane   <none>           <none>
+api-56f46bb9d9-ltb86   1/1     Running        0          109s   10.244.0.42   local-control-plane   <none>           <none>
+api-5c6579784c-jqq6w   0/1     ErrImagePull   0          73s    10.244.0.44   local-control-plane   <none>           <none>
+[?2004h[19:57:28 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout undo deploy/api[27mkubectl -n "$NS" rollout undo deploy/api
+[?2004ldeployment.apps/api rolled back
+[?2004h[19:58:15 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout status deploy/api[27mkubectl -n "$NS" rollout status deploy/api
+[?2004ldeployment "api" successfully rolled out
+[?2004h[19:58:21 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout history deploy/api[27mkubectl -n "$NS" rollout history deploy/api
+[?2004ldeployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         v1 : VERSION=1 initial
+3         v2 : VERSION=2
+4         v2 : VERSION=2
+
+[?2004h[19:58:29 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" get pods -l app=api -o jsonpath='{.ite[27m[7mm[27m[7ms[*].status.qosClass}'; echo[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n "$NS" get pods -l app=api -o jsonpath='{.items[*].status.qosClass}'; echo
+[?2004lBurstable Burstable Burstable
+[?2004h[19:58:38 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" get hpa[27mkubectl -n "$NS" get hpa
+[?2004lNAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/60%   3         6         3          9m15s
+[?2004h[19:59:10 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" top pods[27mkubectl -n "$NS" top pods
+[?2004lNAME                   CPU(cores)   MEMORY(bytes)   
+api-56f46bb9d9-6rl7h   1m           5Mi             
+api-56f46bb9d9-k4qzj   1m           6Mi             
+api-56f46bb9d9-ltb86   1m           6Mi             
+[?2004h[19:59:16 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mgit add -A && git commit -m "ex2: api, sondes, rollout,[27m[7m [27m[7mhpa" && git push[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add -A && git commit -m "ex2: api, sondes, rollout, hpa" && git push
+[?2004l[develop f10a36c] ex2: api, sondes, rollout, hpa
+ 1 file changed, 34 insertions(+), 1 deletion(-)
+Username for 'https://github.com': rouhou
+Password for 'https://rouhou@github.com': 
+Enumerating objects: 7, done.
+Counting objects:  14% (1/7)Counting objects:  28% (2/7)Counting objects:  42% (3/7)Counting objects:  57% (4/7)Counting objects:  71% (5/7)Counting objects:  85% (6/7)Counting objects: 100% (7/7)Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects:  25% (1/4)Compressing objects:  50% (2/4)Compressing objects:  75% (3/4)Compressing objects: 100% (4/4)Compressing objects: 100% (4/4), done.
+Writing objects:  25% (1/4)Writing objects:  50% (2/4)Writing objects:  75% (3/4)Writing objects: 100% (4/4)Writing objects: 100% (4/4), 1.03 KiB | 352.00 KiB/s, done.
+Total 4 (delta 3), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas:   0% (0/3)[Kremote: Resolving deltas:  33% (1/3)[Kremote: Resolving deltas:  66% (2/3)[Kremote: Resolving deltas: 100% (3/3)[Kremote: Resolving deltas: 100% (3/3), completed with 3 local objects.[K
+To https://github.com/Rouhou/devoir-k8s-411-26-2847-ISI.git
+   9555f5e..f10a36c  develop -> develop
+[?2004h[19:59:45 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ 
+[?2004l[?2004h[20:00:15 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ 
+[?2004l[?2004h[20:00:16 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ nano [7mk8s/20-front.yaml[27mk8s/20-front.yaml
+[?2004l[?2004h[?1049h[22;0;0t[1;25r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[23;55H(B[0;7m[ New File ](B[m[H(B[0;7m  GNU nano 7.2                                        k8s/20-front.yaml                                                 [1;119H(B[m[24d(B[0;7m^G(B[m Help[24;16H(B[0;7m^O(B[m Write Out   (B[0;7m^W(B[m Where Is    (B[0;7m^K(B[m Cut[24;61H(B[0;7m^T(B[m Execute     (B[0;7m^C(B[m Location    (B[0;7mM-U(B[m Undo[106G(B[0;7mM-A(B[m Set Mark[25d(B[0;7m^X(B[m Exit[25;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify     (B[0;7m^/(B[m Go To Line  (B[0;7mM-E(B[m Redo[106G(B[0;7mM-6(B[m Copy[2d[?12l[?25h[?25l[1;73H(B[0;7m*[23d(B[m[K[1;119H[2;3H[92mlabels[39m:[3;5H[92mapp[39m: (B[mfront[4d[92mspec[39m:[5;3H[92mtype[39m: (B[mNodePort[6;3H[92mselector[39m:[7;5H[92mapp[39m: (B[mfront[8;3H[92mports[39m:[9d(B[0;1m[33m    - (B[0m[92mname[39m: (B[mhttp[10;7H[92mport[39m: [95m80[11;7H[92mtargetPort[39m: (B[mhttp[12;7H[92mnodePort[39m: [95m30447[39m(B[m[?12l[?25h[?25l[23d(B[0;7mSave modified buffer?                                                                                                   [24;1H Y(B[m Yes[K[25d(B[0;7m N(B[m No  [25;16H (B[0;7m^C(B[m Cancel[K[23;23H[?12l[?25h[?25l[24d(B[0;7m^G(B[m Help[24;31H(B[0;7mM-D(B[m DOS Format[24;61H(B[0;7mM-A(B[m Append[24;91H(B[0;7mM-B(B[m Backup File[25d(B[0;7m^C(B[m Cancel[17G[14X[25;31H(B[0;7mM-M(B[m Mac Format[25;61H(B[0;7mM-P(B[m Prepend[25;91H(B[0;7m^T(B[m Browse[23d(B[0;7mFile Name to Write: k8s/20-front.yaml(B[m[?12l[?25h[?25l[23;53H[1K (B[0;7m[ Writing... ](B[m[K[1;73H(B[0;7m [119G(B[m[23;52H(B[0;7m[ Wrote 88 lines ](B[m[J[25d[?12l[?25h[25;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[20:00:32 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ `^C[?2004l[?2004h[?2004l
+[?2004h[20:00:46 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl apply -f k8s/20-front.yaml[27mkubectl apply -f k8s/20-front.yaml
+[?2004lconfigmap/front-site created
+deployment.apps/front created
+service/front created
+[?2004h[20:00:57 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout status deploy/front[27mkubectl -n "$NS" rollout status deploy/front
+[?2004lWaiting for deployment "front" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "front" rollout to finish: 1 of 2 updated replicas are available...
+deployment "front" successfully rolled out
+[?2004h[20:01:12 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" get pods -l app=front -o wide[27mkubectl -n "$NS" get pods -l app=front -o wide
+[?2004lNAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+front-84d4f99bdf-4bsgv   1/1     Running   0          20s   10.244.0.46   local-control-plane   <none>           <none>
+front-84d4f99bdf-cwlj4   1/1     Running   0          20s   10.244.0.45   local-control-plane   <none>           <none>
+[?2004h[20:01:16 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mfor i in $(seq 1 8); do[27m
+[7m  curl -s http://$NODE_IP:$NODEPORT_FRONT/api/hostname[27m
+[7m  echo[27m
+[7mdone[27m[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor i in $(seq 1 8); do
+  curl -s http://$NODE_IP:$NODEPORT_FRONT/api/hostname
+  echo
+done
+[?2004lapi-56f46bb9d9-k4qzj
+api-56f46bb9d9-6rl7h
+api-56f46bb9d9-k4qzj
+api-56f46bb9d9-k4qzj
+api-56f46bb9d9-6rl7h
+api-56f46bb9d9-6rl7h
+api-56f46bb9d9-ltb86
+api-56f46bb9d9-6rl7h
+[?2004h[20:03:53 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" get pods -l app=api[27mkubectl -n "$NS" get pods -l app=api
+[?2004lNAME                   READY   STATUS    RESTARTS   AGE
+api-56f46bb9d9-6rl7h   1/1     Running   0          8m28s
+api-56f46bb9d9-k4qzj   1/1     Running   0          8m6s
+api-56f46bb9d9-ltb86   1/1     Running   0          8m21s
+[?2004h[20:04:00 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" get endpointslices -o wide -l kubernet[27m[7me[27m[7ms.io/service-name=api[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n "$NS" get endpointslices -o wide -l kubernetes.io/service-name=api
+[?2004lNAME        ADDRESSTYPE   PORTS   ENDPOINTS                             AGE
+api-wl8wk   IPv4          8080    10.244.0.41,10.244.0.42,10.244.0.43   14m
+[?2004h[20:04:09 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7m--image=public.ecr.aws/docker/library/busybox:1.36 \[27m
+[7m  -- nslookup api.$NS.svc.cluster.local[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C--image=public.ecr.aws/docker/library/busybox:1.36 \
+  -- nslookup api.$NS.svc.cluster.local[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[7mkubectl -n "$NS" run dns --rm -it --restart=Never[27m--image=public.ecr.aws/docker/library/busybox:1.36 \
+  -- nslookup api.$NS.svc.cluster.local[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl -n "$NS" run dns --rm -it --restart=Never --imag[1@e[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C
+
+
+[?2004lAll commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+warning: couldn't attach to pod/dns, falling back to streaming logs: unable to upgrade connection: container dns not found in pod dns_ex-411262847
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	api.ex-411262847.svc.cluster.local
+Address: 10.96.99.216
+
+
+pod "dns" deleted from ex-411262847 namespace
+[?2004h[20:04:56 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ nano [7mk8s/20-front.yaml[27mk8s/20-front.yaml
+[?2004l[?2004h[?1049h[22;0;0t[1;25r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[23;54H(B[0;7m[ Reading... ](B[m[23;52H(B[0;7m[ Read 88 lines ](B[m[H(B[0;7m  GNU nano 7.2                                        k8s/20-front.yaml                                                 [1;119H(B[m[24d(B[0;7m^G(B[m Help[24;16H(B[0;7m^O(B[m Write Out   (B[0;7m^W(B[m Where Is    (B[0;7m^K(B[m Cut[24;61H(B[0;7m^T(B[m Execute     (B[0;7m^C(B[m Location    (B[0;7mM-U(B[m Undo[106G(B[0;7mM-A(B[m Set Mark[25d(B[0;7m^X(B[m Exit[25;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify     (B[0;7m^/(B[m Go To Line  (B[0;7mM-E(B[m Redo[106G(B[0;7mM-6(B[m Copy[2d[92mapiVersion[39m: (B[mv1[3d[92mkind[39m: (B[mConfigMap[4d[92mmetadata[39m:[5;3H[92mname[39m: (B[mfront-site[6;3H[92mnamespace[39m: (B[mex-411262847[7d[92mdata[39m:[8;3H[92mdefault.conf[39m:(B[0;1m[38;5;38m |[9;5H[39m(B[mserver [33m{[10;7H[39m(B[mlisten 80;[11;7Hssi on;[12;7Hlocation / [33m{[13;9H[39m(B[mroot /usr/share/nginx/html;[14;9Hindex index.html;[15;7H[33m}[16d[39m(B[mlocation /api/ [33m{[17;9H[39m(B[mproxy_pass http://api:8080/;[18;7H[33m}[19d[39m(B[mlocation = /sante [33m{[20;9H[39m(B[mreturn 200 [95m"ok[38;5;208m\n[95m"[39m(B[m;[21;7H[33m}[22;5H}[2d[39m(B[m[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[?25l[?12l[?25h[6d[?25l[?12l[?25h[7d[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[?12l[?25h[10d[?25l[?12l[?25h[11d[?25l[?12l[?25h[12d[?25l[?12l[?25h[13d[?25l[?12l[?25h[14d[?25l[?12l[?25h[15d[?25l[?12l[?25h[16d[?25l[?12l[?25h[17d[?25l[?12l[?25h[18d[?25l[?12l[?25h[19d[?25l[?12l[?25h[20d[?25l[?12l[?25h[21d[?25l[23d[K[?12l[?25h[A[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;3H[92mindex.html[39m:(B[0;1m[38;5;38m |[39m(B[m[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;5H<body style=[95m"background:darkorange;color:#fff;text-align:center"[39m(B[m>[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;7H<h1>ISI-Shop devoir Kubernetes</h1>[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;7H<p>Matricule 411262847 Rouhou</p>[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;7H<p>Servi par le [92mPod[39m: (B[m<b><!--# echo var=[95m"hostname"[39m(B[m --></b></p>[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;5H</body>[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;1H(B[0;1m[38;5;38m---[39m(B[m[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;1H[92mapiVersion[39m: (B[mapps/v1[?25l[?12l[?25h7[2;23r8[23d
+[1;25r[22;1H[92mkind[39m: (B[mDeployment[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[19d[?25l[1;73H(B[0;7m*[119G(B[m[19;22r[19;1HM[1;25r[20;1H[?12l[?25h[?25l[?12l[?25h[A[?25l[?12l[?25h[20d[?25l[?12l[?25h[A[?25l[?12l[?25h[41m [49m(B[m[?25l[?12l[?25h[41m [49m(B[m[?25l[?12l[?25h[41m [49m(B[m[?25l[?12l[?25h[41m [49m(B[m[?25l[?12l[?25h[41m [49m(B[m[?25l[?12l[?25h[41m [49m(B[m[?25l[?12l[?25h[1K <[?25l[?12l[?25hp[?25l[?12l[?25h<[?25l[?12l[?25h[?25l[?12l[?25h><[?25l[?12l[?25hv<[?25l[?12l[?25he<[?25l[?12l[?25hr<[?25l[?12l[?25hs<[?25l[?12l[?25hi<[?25l[?12l[?25ho<[?25l[?12l[?25hn<[?25l[?12l[?25h <[?25l[?12l[?25h2<[?25l[?12l[?25h<[?25l[?12l[?25h/[?25l[?12l[?25hp[?25l[?12l[?25h>[?25l[23d(B[0;7mSave modified buffer?                                                                                                   [24;1H Y(B[m Yes[K[25d(B[0;7m N(B[m No  [25;16H (B[0;7m^C(B[m Cancel[K[23;23H[?12l[?25h[?25l[24d(B[0;7m^G(B[m Help[24;31H(B[0;7mM-D(B[m DOS Format[24;61H(B[0;7mM-A(B[m Append[24;91H(B[0;7mM-B(B[m Backup File[25d(B[0;7m^C(B[m Cancel[17G[14X[25;31H(B[0;7mM-M(B[m Mac Format[25;61H(B[0;7mM-P(B[m Prepend[25;91H(B[0;7m^T(B[m Browse[23d(B[0;7mFile Name to Write: k8s/20-front.yaml(B[m[?12l[?25h[?25l[23;53H[1K (B[0;7m[ Writing... ](B[m[K[1;73H(B[0;7m [119G(B[m[23;52H(B[0;7m[ Wrote 89 lines ](B[m[J[25d[?12l[?25h[25;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[20:09:32 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl apply -f k8s/20-front.yaml[27mkubectl apply -f k8s/20-front.yaml
+[?2004lconfigmap/front-site configured
+deployment.apps/front unchanged
+service/front unchanged
+[?2004h[20:09:42 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mcurl -s http://$NODE_IP:$NODEPORT_FRONT | grep -i "vers[27m[7mi[27m[7mon 2" || echo "Pas encore mis a jour"[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccurl -s http://$NODE_IP:$NODEPORT_FRONT | grep -i "version 2" || echo "Pas encore mis a jour"
+[?2004lPas encore mis a jour
+[?2004h[20:09:49 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout restart deploy/front[27mkubectl -n "$NS" rollout restart deploy/front
+[?2004ldeployment.apps/front restarted
+[?2004h[20:09:59 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mkubectl -n "$NS" rollout status deploy/front[27mkubectl -n "$NS" rollout status deploy/front
+[?2004lWaiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+deployment "front" successfully rolled out
+[?2004h[20:10:28 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mcurl -s http://$NODE_IP:$NODE_FRONT_CHECK 2>/dev/null |[27m[7m|[27m[7m curl -s http://$NODE_IP:$NODEPORT_FRONT[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccurl -s http://$NODE_IP:$NODE_FRONT_CHECK 2>/dev/null || curl -s http://$NODE_IP:$NODEPORT_FRONT
+[?2004l<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+[?2004h[20:10:31 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mcurl -s http://$NODE_IP:$NODE_FRONT_CHECK 2>/dev/null |[27m[7m|[27m[7m curl -s http://$NODE_IP:$NODEPORT_FRONT[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccurl -s http://$NODE_IP:$NODE_FRONT_CHECK 2>/dev/null || curl -s http://$NODE_IP:$NODEPORT_FRONT
+[?2004l<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+[?2004h[20:10:53 411262847@DESKTOP-P0KG9NJ devoir-k8s-411-26-2847-ISI]$ [7mgit add -A && git commit -m "ex3: front, services, dns"[27m[7m [27m[7m&& git push[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add -A && git commit -m "ex3: front
